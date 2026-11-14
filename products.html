@@ -12,6 +12,7 @@
   <link rel="alternate" hreflang="id" href="https://knyf3.github.io/entech-security-website/products.html" />
   <link rel="alternate" hreflang="en" href="https://knyf3.github.io/entech-security-website/en/products.html" />
   <link rel="alternate" hreflang="x-default" href="https://knyf3.github.io/entech-security-website/products.html" />
+  <noscript><style>.fade-in{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body>
 <header class="site-header" id="site-header">
@@ -22,12 +23,12 @@
     </a>
     <ul class="nav-links">
       <li><a href="index.html">Beranda</a></li>
-      <li class="nav-dropdown"><a href="products.html" class="dropdown-toggle">Produk ▾</a>
+      <li class="nav-dropdown"><a href="products.html" class="dropdown-toggle active">Produk ▾</a>
         <ul class="dropdown-menu">
           <li><a href="products.html#access-control">Kontrol Akses</a></li>
           <li><a href="products.html#intrusion">Sistem Intrusi</a></li>
           <li><a href="products.html#exit-hardware">Pintu Darurat</a></li>
-          <li><a href="products.html#long-range">RFID Jarak Jauh</a></li>
+          <li><a href="products.html#long-range">Pembaca Jarak Jauh</a></li>
           <li><a href="products.html#accessories">Aksesori</a></li>
         </ul>
       </li>
@@ -38,74 +39,118 @@
       <li><a href="contact.html" class="nav-cta">Hubungi Kami</a></li>
     </ul>
     <a href="en/products.html" class="lang-switch"><img src="img/flags/gb.svg" alt="EN" style="width:20px;height:13px;border-radius:2px;vertical-align:middle;margin-right:4px;">EN</a>
-    <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Alihkan menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </nav>
 </header>
 
 <main>
-  <section class="hero-section fade-in" style="background-image: url('images/hero-bg.jpg'); background-size: cover; background-position: center;">
-    <div class="container text-center">
-      <p class="hero-badge">Portofolio Produk</p>
-      <h1 class="hero-title">Katalog Sistem Keamanan</h1>
+  <section class="hero-section" style="background-image: url('images/hero-bg.jpg'); background-size: cover; background-position: center;">
+    <div class="container fade-in">
+      <span class="section-badge">Portofolio Produk</span>
+      <h1>Katalog Sistem Keamanan</h1>
       <p class="hero-subtitle">Diklasifikasikan berdasarkan fungsi keamanan — dari kontrol akses hingga deteksi intrusi, perangkat pintu darurat, dan identifikasi jarak jauh.</p>
     </div>
   </section>
 
-  <section id="access-control" class="product-category py-5 fade-in">
+  <section id="access-control" class="product-category">
     <div class="container">
-      <img src="images/icon-access-control.png" alt="Kategori" style="width:56px;height:56px;object-fit:contain;margin-bottom:8px;display:block;">
+      <img src="images/icon-access-control.png" alt="" style="width:56px;height:56px;object-fit:contain;display:block;">
       <h2><span class="category-icon">🔐</span> Sistem Kontrol Akses</h2>
       <p class="lead mb-4">Kelola dan pantau akses ke fasilitas Anda dengan solusi yang canggih dan skalabel.</p>
       <div class="product-grid">
+
         <div class="product-card">
-          <h3>ACRE Security Systems</h3>
-          <p>Platform manajemen akses terintegrasi yang cocok untuk berbagai skala perusahaan.</p>
+          <h3>ACRE — ACTpro Enterprise</h3>
+          <p>Kontrol akses on-premise menyeluruh dengan fitur lanjutan untuk perusahaan menengah hingga besar.</p>
+          <img class="product-photo" src="images/ACTENT_API_ACTEAPI_026.webp" alt="Perangkat lunak kontrol akses ACTpro Enterprise">
           <ul>
-            <li>ACT365 Cloud-based Access Control</li>
             <li>ACTpro Enterprise Access Control</li>
-            <li>CEM AC2000 Corporate Access Control</li>
+            <li>CEM AC2000 kontrol akses korporat</li>
+            <li>Pembaca kartu multi-teknologi</li>
           </ul>
-          <a href="brands.html#acre" class="btn btn-link">Pelajari ACRE →</a>
+          <a href="brands.html#acre" class="btn btn-link">Pelajari ACTpro →</a>
         </div>
+
+        <div class="product-card">
+          <h3>ACRE — ACT365 Cloud</h3>
+          <p>Kontrol akses berbasis cloud yang fleksibel dan skalabel untuk organisasi berbagai ukuran, tanpa server.</p>
+          <img class="product-photo" src="images/ACT365-ACU-rebranded.webp" alt="Unit kontrol akses cloud ACT365">
+          <ul>
+            <li>Administrasi melalui browser dan seluler</li>
+            <li>Pembaruan firmware otomatis</li>
+            <li>Manajemen multi-lokasi dari satu konsol</li>
+          </ul>
+          <a href="brands.html#acre" class="btn btn-link">Pelajari ACT365 →</a>
+        </div>
+
         <div class="product-card">
           <h3>Siemens SiPass Integrated</h3>
-          <p>Solusi kontrol akses yang powerful dan fleksibel untuk infrastruktur kritis dan aplikasi skala besar.</p>
+          <p>Kontrol akses yang powerful dan fleksibel untuk infrastruktur kritis dan aplikasi skala besar.</p>
+          <img class="product-photo" src="images/Sipass.webp" alt="Kontrol akses Siemens SiPass Integrated">
           <ul>
             <li>Arsitektur modular dan skalabel</li>
-            <li>Kemampuan pelaporan dan integrasi tingkat lanjut</li>
+            <li>Pelaporan dan integrasi tingkat lanjut</li>
             <li>Fungsi keamanan tinggi</li>
           </ul>
-          <a href="brands.html#siemens" class="btn btn-link">Pelajari Siemens →</a>
+          <a href="brands.html#siemens" class="btn btn-link">Pelajari SiPass →</a>
         </div>
+
         <div class="product-card">
           <h3>Nedap AEOS</h3>
-          <p>Platform manajemen keamanan yang siap untuk masa depan, menggabungkan kontrol akses dengan disiplin keamanan lainnya.</p>
+          <p>Platform manajemen keamanan siap masa depan yang menyatukan kontrol akses dengan disiplin keamanan lain.</p>
           <ul>
-            <li>Platform yang fleksibel dan terbuka</li>
-            <li>Antarmuka yang user-friendly</li>
-            <li>Manajemen pengunjung yang komprehensif</li>
+            <li>Platform terbuka dan fleksibel</li>
+            <li>Antarmuka yang jelas dan mudah digunakan</li>
+            <li>Manajemen pengunjung yang lengkap</li>
           </ul>
-          <a href="brands.html#nedap" class="btn btn-link">Pelajari Nedap →</a>
+          <a href="brands.html#nedap" class="btn btn-link">Pelajari Nedap AEOS →</a>
         </div>
+
+        <div class="product-card">
+          <h3>Johnson Controls — Kantech</h3>
+          <p>Kontrol akses modern yang dirancang untuk keyakinan, kendali, dan kemudahan bagi organisasi berkembang.</p>
+          <img class="product-photo" src="images/Kantech.jpg" alt="Sistem kontrol akses Kantech">
+          <ul>
+            <li>Perangkat lunak manajemen EntraPass</li>
+            <li>Skalabel dari satu pintu hingga banyak lokasi</li>
+            <li>Opsi integrasi video dan intrusi</li>
+          </ul>
+          <a href="brands.html#johnson-controls" class="btn btn-link">Pelajari Kantech →</a>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <section id="intrusion" class="product-category bg-light py-5 fade-in">
+  <section id="intrusion" class="product-category bg-light">
     <div class="container">
-      <img src="images/icon-intrusion.png" alt="Kategori" style="width:56px;height:56px;object-fit:contain;margin-bottom:8px;display:block;">
+      <img src="images/icon-intrusion.png" alt="" style="width:56px;height:56px;object-fit:contain;display:block;">
       <h2><span class="category-icon">🚨</span> Sistem Deteksi Intrusi</h2>
       <p class="lead mb-4">Deteksi dan cegah akses tidak sah dengan solusi deteksi intrusi yang andal.</p>
       <div class="product-grid">
+
+        <div class="product-card">
+          <h3>ACRE — SPC EVO</h3>
+          <p>Deteksi intrusi berbasis IP yang menyeluruh untuk keamanan perimeter dan area internal.</p>
+          <img class="product-photo" src="images/SPC.png" alt="Panel kontrol intrusi ACRE SPC EVO">
+          <ul>
+            <li>Berbasis IP dengan web server terintegrasi</li>
+            <li>Mendukung hingga 40 zona</li>
+            <li>Opsi kabel dan nirkabel</li>
+          </ul>
+          <a href="brands.html#acre" class="btn btn-link">Pelajari SPC →</a>
+        </div>
+
         <div class="product-card">
           <h3>Honeywell Intrusion Systems</h3>
-          <p>Solusi komprehensif untuk keamanan perimeter dan internal, cocok untuk berbagai lingkungan.</p>
+          <p>Solusi keamanan perimeter dan internal yang menyeluruh untuk berbagai lingkungan.</p>
           <ul>
             <li>Opsi kabel dan nirkabel</li>
             <li>Terintegrasi dengan kontrol akses</li>
             <li>Kemampuan pemantauan jarak jauh</li>
           </ul>
         </div>
+
         <div class="product-card">
           <h3>Bosch Security Systems</h3>
           <p>Deteksi intrusi berperforma tinggi dengan fitur cerdas dan desain yang kokoh.</p>
@@ -115,19 +160,22 @@
             <li>Kekebalan terhadap alarm palsu</li>
           </ul>
         </div>
+
       </div>
     </div>
   </section>
 
-  <section id="exit-hardware" class="product-category py-5 fade-in">
+  <section id="exit-hardware" class="product-category">
     <div class="container">
-      <img src="images/icon-exit-hardware.png" alt="Kategori" style="width:56px;height:56px;object-fit:contain;margin-bottom:8px;display:block;">
+      <img src="images/icon-exit-hardware.png" alt="" style="width:56px;height:56px;object-fit:contain;display:block;">
       <h2><span class="category-icon">🚪</span> Perangkat Pintu Darurat</h2>
       <p class="lead mb-4">Pastikan evakuasi yang aman dalam situasi darurat tanpa mengorbankan keamanan.</p>
       <div class="product-grid">
+
         <div class="product-card">
           <h3>DETEX Exit Devices</h3>
           <p>Perangkat panic hardware dan alarm pintu darurat berkualitas tinggi, sesuai standar keselamatan.</p>
+          <img class="product-photo" src="images/V40EBW-scaled.jpg" alt="Perangkat pintu darurat DETEX V40">
           <ul>
             <li>Produk tahan api dan keselamatan jiwa</li>
             <li>Konstruksi kokoh dan tahan lama</li>
@@ -135,8 +183,9 @@
           </ul>
           <a href="brands.html#detex" class="btn btn-link">Pelajari DETEX →</a>
         </div>
+
         <div class="product-card">
-          <h3>Alarm Lock Exit & Door Hardware</h3>
+          <h3>Alarm Lock Exit &amp; Door Hardware</h3>
           <p>Perangkat keras khusus untuk pintu keluar terkontrol, menggabungkan keamanan dengan kemudahan evakuasi.</p>
           <ul>
             <li>Opsi keypad dan push-button</li>
@@ -144,36 +193,41 @@
             <li>Kenyamanan dengan daya baterai</li>
           </ul>
         </div>
+
       </div>
     </div>
   </section>
 
-  <section id="long-range" class="product-category bg-light py-5 fade-in">
+  <section id="long-range" class="product-category bg-light">
     <div class="container">
-      <img src="images/icon-rfid.png" alt="Kategori" style="width:56px;height:56px;object-fit:contain;margin-bottom:8px;display:block;">
+      <img src="images/icon-rfid.png" alt="" style="width:56px;height:56px;object-fit:contain;display:block;">
       <h2><span class="category-icon">📡</span> RFID Jarak Jauh</h2>
       <p class="lead mb-4">Identifikasi kendaraan dan personel secara efisien dari jarak jauh untuk akses yang mulus.</p>
       <div class="product-grid">
+
         <div class="product-card">
           <h3>Nedap Identification Systems</h3>
           <p>Solusi terdepan untuk identifikasi kendaraan dan pengemudi jarak jauh, ideal untuk parkir dan perumahan.</p>
+          <img class="product-photo" src="images/uPASS-Target-lr-front.png" alt="Pembaca RFID jarak jauh Nedap uPASS Target">
           <ul>
-            <li>Produk TRANSIT dan uPASS</li>
+            <li>Lini produk TRANSIT dan uPASS</li>
             <li>Komunikasi keamanan tinggi</li>
             <li>Terintegrasi dengan sistem kontrol akses</li>
           </ul>
           <a href="brands.html#nedap" class="btn btn-link">Pelajari Nedap →</a>
         </div>
+
       </div>
     </div>
   </section>
 
-  <section id="accessories" class="product-category py-5 fade-in">
+  <section id="accessories" class="product-category">
     <div class="container">
-      <img src="images/icon-accessories.png" alt="Kategori" style="width:56px;height:56px;object-fit:contain;margin-bottom:8px;display:block;">
-      <h2><span class="category-icon">🔌</span> Aksesori & Perangkat Pendukung</h2>
+      <img src="images/icon-accessories.png" alt="" style="width:56px;height:56px;object-fit:contain;display:block;">
+      <h2><span class="category-icon">🔌</span> Aksesori &amp; Perangkat Pendukung</h2>
       <p class="lead mb-4">Komponen esensial untuk melengkapi sistem keamanan Anda, dari catu daya hingga pembaca.</p>
       <div class="product-grid">
+
         <div class="product-card">
           <h3>Perangkat Keras Pintu</h3>
           <p>Electric strikes, magnetic locks, sensor request-to-exit, dan berbagai kontak pintu.</p>
@@ -183,15 +237,17 @@
             <li>Kompatibel dengan semua sistem utama</li>
           </ul>
         </div>
+
         <div class="product-card">
-          <h3>Pembaca & Kredensial</h3>
-          <p>Pembaca proximity, smart card, biometrik, dan berbagai pilihan kartu serta gantungan kunci.</p>
+          <h3>Pembaca &amp; Kredensial</h3>
+          <p>Pembaca proximity, smart card, dan biometrik, serta berbagai pilihan kartu dan gantungan kunci.</p>
           <ul>
             <li>Pembaca multi-teknologi</li>
             <li>Kredensial terenkripsi</li>
             <li>Integrasi biometrik</li>
           </ul>
         </div>
+
         <div class="product-card">
           <h3>Catu Daya</h3>
           <p>Solusi daya yang andal, termasuk uninterruptible power supply (UPS) untuk operasi berkelanjutan.</p>
@@ -201,10 +257,10 @@
             <li>Solusi daya terdistribusi</li>
           </ul>
         </div>
+
       </div>
     </div>
   </section>
-
 </main>
 
 <footer class="site-footer">
@@ -247,7 +303,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2025 PT Entech Security Indonesia. Hak cipta dilindungi.</p>
+      <p>&copy; 2026 PT Entech Security Indonesia. Hak cipta dilindungi.</p>
       <p>Bagian dari <a href="https://www.entechpacific.com" target="_blank" rel="noopener">Entech Pacific Group</a></p>
     </div>
   </div>

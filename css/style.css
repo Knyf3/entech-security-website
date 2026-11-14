@@ -30,6 +30,10 @@
     --font-head: 'Plus Jakarta Sans', 'Inter', sans-serif;
     --font-body: 'Inter', sans-serif;
     --transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+    /* Added 2026-11-14: one section rhythm, and a text-safe teal for light
+       backgrounds (raw --teal is 3.7:1 on white and fails AA). */
+    --section-y: 96px;
+    --teal-text: #0F766E;
 }
 
 *, *::before, *::after {
@@ -1933,7 +1937,9 @@ a:hover {
    ========================================================================== */
 
 /* --- Spacing + text utilities ------------------------------------------- */
-.py-5 { padding-top: 88px; padding-bottom: 88px; }
+/* One section rhythm for the whole site. Legacy sections used 96px; this token
+   makes the utility and the legacy bands agree instead of differing by 8px. */
+.py-5 { padding-top: var(--section-y); padding-bottom: var(--section-y); }
 .mb-4 { margin-bottom: 24px; }
 .mb-5 { margin-bottom: 40px; }
 .mt-3 { margin-top: 16px; }
@@ -1967,7 +1973,9 @@ a:hover {
 /* --- Section backgrounds ------------------------------------------------ */
 .bg-white { background-color: var(--white); }
 .bg-alt { background-color: var(--bg-alt); }
-.bg-light { background-color: var(--bg); }
+/* --bg is identical to the body background, so .bg-light was invisible.
+   Tint it one step darker instead, which is what the alternating bands meant. */
+.bg-light { background-color: var(--bg-alt); }
 .bg-navy { background-color: var(--navy); }
 
 /* --- Header: logo mark + nav dropdown ----------------------------------- */
@@ -2034,7 +2042,7 @@ a:hover {
 
 /* --- Products page ------------------------------------------------------ */
 .product-category { padding: 88px 0; }
-.product-category.bg-light { background-color: var(--bg); }
+.product-category.bg-light { background-color: var(--bg-alt); }
 
 .product-category > .container > img {
     width: 56px;
@@ -2094,6 +2102,28 @@ a:hover {
     margin-top: auto;
     align-self: flex-start;
 }
+
+/* Product photography. Seven real hardware shots already existed in the repo but
+   were hidden behind inline flex rows on the English page only; this one class
+   lets both languages show them identically. */
+.product-photo {
+    display: block;
+    width: 100%;
+    height: 190px;
+    margin: 4px 0 18px;
+    padding: 10px;
+    object-fit: contain;
+    background-color: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.product-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.product-card > p { margin-bottom: 16px; }
 
 /* --- References page (ID) ----------------------------------------------- */
 .references-list-section { padding: 88px 0; }
@@ -2220,7 +2250,11 @@ a:hover {
     border-radius: var(--radius-xl);
     padding: 64px 56px;
     box-shadow: var(--shadow-lg);
+    color: var(--white);
 }
+
+/* Without this the paragraphs inherited the body colour and vanished into the navy. */
+.group-card p { color: rgba(255, 255, 255, 0.82); }
 
 .group-card h2 { margin-bottom: 20px; }
 .group-card p { margin-bottom: 16px; }
@@ -2260,7 +2294,10 @@ a:hover {
 /* --- Contact page ------------------------------------------------------- */
 .contact-details-section { padding: 88px 0; }
 
-.contact-content,
+/* In the English markup .contact-content is the SECTION and .contact-grid is its
+   child. Giving both the same grid crushed the page into the left two-thirds. */
+.contact-content { padding: var(--section-y) 0; }
+
 .contact-grid {
     display: grid;
     grid-template-columns: 2fr 1fr;
@@ -2280,6 +2317,21 @@ a:hover {
 .contact-form-container h2,
 .contact-info-container h2,
 .contact-info-card h2 { margin-bottom: 24px; }
+
+/* The legacy .contact-form already painted a card. Neutralise it when nested
+   inside the new container, otherwise it is a card inside a card (80px inset). */
+.contact-form-container .contact-form {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    border-radius: 0;
+}
+
+.contact-form-container .contact-form input,
+.contact-form-container .contact-form textarea {
+    margin-bottom: 0;
+}
 
 .form-group { margin-bottom: 20px; }
 
@@ -2312,6 +2364,17 @@ a:hover {
 }
 
 .form-group textarea { min-height: 140px; resize: vertical; }
+
+.form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--white);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+}
 
 .info-item {
     display: flex;
@@ -2452,7 +2515,6 @@ a:hover {
 
 .reference-card strong { color: var(--text); }
 
-.client-grid,
 .logo-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -2460,6 +2522,10 @@ a:hover {
     align-items: center;
     margin-top: 32px;
 }
+
+/* .client-grid is the OUTER wrapper in the English markup. Making it a grid put
+   the section heading and the whole logo wall side by side; it is a wrapper, not a grid. */
+.client-grid { padding: 48px 0 0; }
 
 .client-grid img,
 .logo-grid img {
@@ -2525,13 +2591,13 @@ a:hover {
 
 /* --- EN: contact page --------------------------------------------------- */
 .info-block {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
+    display: block;
     margin-bottom: 20px;
     font-size: 15px;
     color: var(--text-muted);
 }
+
+.info-block h4 { color: var(--text); margin-bottom: 4px; }
 
 .info-block strong { color: var(--text); }
 
@@ -2552,8 +2618,10 @@ a:hover {
     background-image: linear-gradient(135deg, var(--bg-alt), var(--border));
 }
 
-/* Five people read better as 3 + 2 than as 4 + 1 on a corporate page. */
-.team-grid { grid-template-columns: repeat(3, 1fr); }
+/* Five people read better as 3 + 2 than as 4 + 1. Scoped to the team SECTION —
+   unscoped, this also caught contact.html's .team-grid.sales-team-grid and gave a
+   two-person sales grid a third empty column. */
+.team-section .team-grid { grid-template-columns: repeat(3, 1fr); }
 
 /* --- Responsive --------------------------------------------------------- */
 @media (max-width: 1024px) {
@@ -2596,4 +2664,221 @@ a:hover {
     .ref-image { height: 180px; }
     .team-photo { height: 260px; }
     .timeline-content h3 { font-size: 17px; }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY FLOOR + INTERACTION FIXES — added 2026-11-14
+   Both reviewers ranked these; all of it is CSS-only and touches no markup.
+   ========================================================================== */
+
+/* Focus. The legacy treatment was a 3px ring in --accent-light (#EFF6FF on white,
+   about 1.1:1 — effectively invisible) and nothing at all for links or buttons. */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Anchored sections must clear the sticky header (it is ~68px tall). */
+main [id],
+section[id] {
+    scroll-margin-top: 96px;
+}
+
+/* The dropdown could only ever open from JS mouseenter, so keyboard users could
+   not reach the submenu at all. CSS now opens it on hover AND on focus-within. */
+.nav-dropdown:hover > .dropdown-menu,
+.nav-dropdown:focus-within > .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* The legacy 10px margin-top left a dead strip between trigger and menu, so a
+   slow pointer closed the menu mid-travel. Bridge it with a transparent strip. */
+.nav-dropdown > .dropdown-menu::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -12px;
+    height: 12px;
+}
+
+/* The header CTA is <a class="nav-cta"> on all 14 pages, but the sheet only ever
+   styled `.nav-cta .btn`, so it rendered as a plain muted grey link. */
+.nav-links a.nav-cta {
+    background-color: var(--accent);
+    color: var(--white);
+    padding: 10px 18px;
+    border-radius: var(--radius);
+    font-weight: 600;
+}
+
+.nav-links a.nav-cta:hover,
+.nav-links a.nav-cta:focus-visible {
+    background-color: var(--accent-hover);
+    color: var(--white);
+}
+
+/* Teal on white is 3.7:1 and on bg-alt 3.4:1 — both fail AA for these small
+   labels. --teal-text is 5.9:1 on white. */
+.sales-role,
+.team-member-card .team-role,
+.team-card .team-role {
+    color: var(--teal-text);
+}
+
+.product-grid .product-card ul li::before {
+    color: var(--teal-text);
+}
+
+/* Reduced motion: .fade-in starts at opacity 0 and depends on an observer, so
+   with motion disabled the content would never appear. */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    .fade-in {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Touch devices keep sticky hover states after a tap. */
+@media (hover: none) {
+    .product-card:hover,
+    .ref-card:hover,
+    .team-card:hover,
+    .team-member-card:hover,
+    .reference-card:hover,
+    .client-logo-grid img:hover {
+        transform: none;
+        box-shadow: var(--shadow-sm);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive corrections the first pass missed
+   -------------------------------------------------------------------------- */
+
+/* The 300px floor overflowed its tinted box on narrow phones (278px available). */
+.reference-cards-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+}
+
+/* The first pass collapsed references to one column at 1024, which produced
+   ~980px-wide cards. Two columns hold comfortably down to tablet. */
+@media (max-width: 1024px) {
+    .reference-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .reference-grid { grid-template-columns: 1fr; }
+
+    /* .cta-section h2 out-specified the mobile h2 rule, so the CTA headline
+       stayed at 40px on a phone. */
+    .cta-section h2 { font-size: 28px; }
+
+    .section-heading { font-size: 32px; }
+
+    /* Small body copy was 14px on the cards — too tight on a phone. */
+    .team-bio,
+    .sales-card p,
+    .reference-card p,
+    .ref-info p:last-child {
+        font-size: 15px;
+    }
+}
+
+/* Tablet band 769–1180 was never swept. The nav carries six links, a CTA, a
+   language pill and the logo lockup, so tighten the gaps before the hamburger. */
+@media (min-width: 769px) and (max-width: 1180px) {
+    .nav-container { padding-left: 16px; padding-right: 16px; }
+    .nav-links { gap: 14px; }
+    .nav-links a { font-size: 14px; }
+    .nav-links a.nav-cta { padding: 9px 14px; }
+    .logo-mark img { height: 26px; }
+    .lang-switch { padding: 3px 10px; font-size: 13px; }
+}
+
+@media (max-width: 400px) {
+    .nav-container { padding-left: 14px; padding-right: 14px; }
+    .container { padding-left: 16px; padding-right: 16px; }
+    .category-title { font-size: 22px; }
+}
+
+/* ==========================================================================
+   NARROW-VIEWPORT CORRECTIONS — added 2026-11-14
+   Found by sweeping 320/390/768/820/1024/1180/1440: the site held at 390 but
+   overran to 362px at 320, because the logo lockup, language pill and hamburger
+   cannot share a 320px row.
+   ========================================================================== */
+
+/* Scoping the 3-up team grid to .team-section raised its specificity above the
+   generic responsive rules, so the overrides must be scoped to match. */
+@media (max-width: 1024px) {
+    .team-section .team-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .team-section .team-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+    .nav-container {
+        padding: 12px 10px;
+        gap: 6px;
+    }
+
+    .logo-mark img { height: 24px; }
+
+    .logo-sub {
+        font-size: 9px;
+        letter-spacing: 0.04em;
+    }
+
+    .lang-switch {
+        padding: 3px 8px;
+        font-size: 12px;
+    }
+
+    .lang-switch img {
+        width: 16px;
+        height: 11px;
+    }
+
+    .nav-hamburger {
+        width: 40px;
+        padding: 0;
+    }
+
+    /* Four stat columns at 160px minimum cannot fit a 320px screen. */
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .stat-item { padding: 28px 14px; }
+    .stat-item h3 { font-size: 34px; }
+
+    .hero-section { padding: 72px 0; }
+    .hero-section h1 { font-size: 34px; }
+    .hero-title { font-size: 34px; }
+    .section-heading { font-size: 26px; }
+    .ref-image { height: 160px; }
+    .team-photo { height: 220px; }
+
+    /* Long unbroken strings (sales e-mail addresses) set the min-content width
+       of the card and pushed it 34px past a 320px screen. */
+    .sales-card { padding: 24px 18px; }
+
+    .sales-card p,
+    .info-item p,
+    .info-block p,
+    .ref-info p {
+        overflow-wrap: anywhere;
+    }
 }
