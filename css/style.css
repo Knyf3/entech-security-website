@@ -1925,3 +1925,675 @@ a:hover {
     opacity: 1;
     transform: translateY(0);
 }
+
+/* ==========================================================================
+   COMPONENT LAYER — added 2026-11-14
+   Styles for classes the markup references but the stylesheet never defined.
+   Additive only: no existing rule above is modified by this block.
+   ========================================================================== */
+
+/* --- Spacing + text utilities ------------------------------------------- */
+.py-5 { padding-top: 88px; padding-bottom: 88px; }
+.mb-4 { margin-bottom: 24px; }
+.mb-5 { margin-bottom: 40px; }
+.mt-3 { margin-top: 16px; }
+.mt-4 { margin-top: 24px; }
+.mt-5 { margin-top: 40px; }
+
+.center,
+.text-center { text-align: center; }
+
+.text-white,
+.text-white h1,
+.text-white h2,
+.text-white h3,
+.text-white h4 { color: var(--white); }
+.text-white p { color: rgba(255, 255, 255, 0.82); }
+
+.lead {
+    font-size: 18px;
+    line-height: 1.75;
+    color: var(--text-muted);
+}
+
+.img-fluid {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.drop-shadow { box-shadow: var(--shadow); }
+
+/* --- Section backgrounds ------------------------------------------------ */
+.bg-white { background-color: var(--white); }
+.bg-alt { background-color: var(--bg-alt); }
+.bg-light { background-color: var(--bg); }
+.bg-navy { background-color: var(--navy); }
+
+/* --- Header: logo mark + nav dropdown ----------------------------------- */
+.logo-mark {
+    display: inline-flex;
+    align-items: center;
+}
+
+.nav-dropdown { position: relative; }
+
+.dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.nav-dropdown > .dropdown-menu {
+    top: 100%;
+    left: 0;
+    z-index: 100;
+}
+
+/* --- Section headings --------------------------------------------------- */
+.section-heading {
+    font-family: var(--font-head);
+    font-size: 40px;
+    line-height: 1.2;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 16px;
+}
+
+.section-subtitle {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 640px;
+    margin-bottom: 48px;
+}
+
+.section-subtitle.center {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- Home page ---------------------------------------------------------- */
+.hero-home { min-height: 560px; display: flex; align-items: center; }
+
+.hero-title {
+    font-family: var(--font-head);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.accent { color: var(--teal); }
+
+.brands-section { padding: 80px 0; }
+.brands-section h2 { margin: 16px 0 40px; }
+
+.why-us-content h2 { margin: 16px 0 20px; }
+.why-us-content > p { color: var(--text-muted); margin-bottom: 32px; }
+
+/* --- Products page ------------------------------------------------------ */
+.product-category { padding: 88px 0; }
+.product-category.bg-light { background-color: var(--bg); }
+
+.product-category > .container > img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    padding: 10px;
+    margin-bottom: 20px;
+    display: block;
+    background: linear-gradient(135deg, var(--accent-light), var(--teal-light));
+    border-radius: var(--radius);
+}
+
+.product-category h2 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+/* The heading carries both a PNG icon and an emoji; the PNG is the real
+   artwork, so the duplicate glyph is suppressed. */
+.product-category .category-icon { display: none; }
+
+/* Markup says .product-grid, the sheet only ever defined .products-grid. */
+.product-grid,
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    align-items: stretch;
+}
+
+.product-grid .product-card ul {
+    list-style: none;
+    margin: 0 0 24px;
+}
+
+.product-grid .product-card ul li {
+    position: relative;
+    padding-left: 26px;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.product-grid .product-card ul li::before {
+    content: '✔';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--teal);
+}
+
+.product-grid .product-card .btn-link {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+/* --- References page (ID) ----------------------------------------------- */
+.references-list-section { padding: 88px 0; }
+
+.reference-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    margin-top: 48px;
+}
+
+.reference-grid .ref-card {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.ref-image {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background-color: var(--bg-alt);
+}
+
+.ref-info { padding: 28px; }
+.ref-info h3 { font-size: 22px; margin-bottom: 12px; }
+
+.ref-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.ref-tag {
+    display: inline-block;
+    background-color: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    white-space: nowrap;
+}
+
+.ref-info p:last-child {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.clients-logo-section {
+    padding: 80px 0;
+    background-color: var(--white);
+}
+
+.client-logo-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+    align-items: center;
+    margin-top: 40px;
+}
+
+.client-logo-grid img {
+    display: block;
+    width: 100%;
+    height: 84px;
+    padding: 16px;
+    object-fit: contain;
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.client-logo-grid img:hover {
+    border-color: var(--accent);
+    background-color: var(--white);
+}
+
+/* --- Team (ID about) ---------------------------------------------------- */
+.team-section { padding: 88px 0; }
+
+.team-avatar-bg {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-alt);
+    flex-shrink: 0;
+}
+
+.teal-gradient { background: linear-gradient(135deg, var(--teal), var(--accent)); }
+
+.team-avatar-bg .team-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 0;
+}
+
+.team-bio {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+/* --- Group structure band ----------------------------------------------- */
+.group-structure-section { padding: 88px 0; }
+
+.group-card {
+    background-color: var(--navy);
+    border-radius: var(--radius-xl);
+    padding: 64px 56px;
+    box-shadow: var(--shadow-lg);
+}
+
+.group-card h2 { margin-bottom: 20px; }
+.group-card p { margin-bottom: 16px; }
+
+.btn-outline-light-inverted {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 26px;
+    margin-top: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--white);
+    font-family: var(--font-head);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.btn-outline-light-inverted:hover {
+    background-color: var(--white);
+    border-color: var(--white);
+    color: var(--navy);
+}
+
+/* --- Company overview (ID about) ---------------------------------------- */
+.company-overview-section { padding: 88px 0; }
+
+.two-col-grid-2-1 {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 56px;
+    align-items: start;
+}
+
+/* --- Contact page ------------------------------------------------------- */
+.contact-details-section { padding: 88px 0; }
+
+.contact-content,
+.contact-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 48px;
+    align-items: start;
+}
+
+.contact-form-container,
+.contact-info-container {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 40px;
+    box-shadow: var(--shadow-sm);
+}
+
+.contact-form-container h2,
+.contact-info-container h2,
+.contact-info-card h2 { margin-bottom: 24px; }
+
+.form-group { margin-bottom: 20px; }
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--white);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.form-group textarea { min-height: 140px; resize: vertical; }
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.info-item p {
+    margin-bottom: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.info-item strong { color: var(--text); }
+
+.info-icon {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--accent-light);
+    border-radius: 10px;
+    font-size: 17px;
+}
+
+.map-placeholder {
+    margin-top: 24px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.map-placeholder iframe {
+    display: block;
+    width: 100%;
+    height: 200px;
+    border: 0;
+}
+
+.sales-team-section { padding: 88px 0; }
+
+.sales-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.sales-card {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.sales-avatar {
+    display: block;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: var(--bg-alt);
+}
+
+.sales-card h3 { font-size: 20px; margin-bottom: 6px; }
+
+.sales-role {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--teal);
+    margin-bottom: 16px;
+}
+
+.sales-card p { font-size: 14px; color: var(--text-muted); margin-bottom: 6px; }
+
+/* --- EN: references page ------------------------------------------------ */
+.references-section { padding: 88px 0; }
+
+.reference-category { padding: 40px 0; }
+
+.reference-category.bg-light {
+    background-color: var(--bg-alt);
+    padding: 40px 32px;
+    border-radius: var(--radius-lg);
+    margin: 24px 0;
+}
+
+.category-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 30px;
+    margin-bottom: 28px;
+}
+
+.category-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    font-size: 24px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--accent-light), var(--teal-light));
+}
+
+.reference-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.reference-card {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.reference-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-4px);
+}
+
+.reference-card h3 { font-size: 20px; margin-bottom: 12px; }
+
+.reference-card p {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    line-height: 1.6;
+}
+
+.reference-card strong { color: var(--text); }
+
+.client-grid,
+.logo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    align-items: center;
+    margin-top: 32px;
+}
+
+.client-grid img,
+.logo-grid img {
+    display: block;
+    width: 100%;
+    height: 84px;
+    padding: 16px;
+    object-fit: contain;
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+/* --- EN: about page ----------------------------------------------------- */
+.company-profile { padding: 88px 0; }
+
+.timeline-section { padding: 88px 0; }
+
+.timeline-content h3 { font-size: 19px; margin-bottom: 8px; }
+
+.timeline-content p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.team-member-card {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.team-member-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-5px);
+}
+
+.team-photo {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    background-color: var(--bg-alt);
+    margin-bottom: 18px;
+}
+
+.team-member-card h3 { font-size: 19px; margin-bottom: 6px; }
+
+.team-member-card .team-role {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--teal);
+    margin-bottom: 0;
+}
+
+.group-structure { padding: 88px 0; text-align: center; }
+
+/* --- EN: contact page --------------------------------------------------- */
+.info-block {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+    font-size: 15px;
+    color: var(--text-muted);
+}
+
+.info-block strong { color: var(--text); }
+
+/* --- Pending-asset treatment -------------------------------------------
+   The team photos, client logos and reference images are not yet present in
+   the repository. Until they land, the slots render as calm neutral blocks
+   instead of a broken-image glyph and its alt text. Alt attributes are
+   untouched, so assistive technology is unaffected. Remove this block once
+   the image set is complete (track 2).
+   ------------------------------------------------------------------------ */
+.team-photo,
+.team-avatar-bg .team-avatar,
+.sales-avatar,
+.ref-image,
+.client-logo-grid img {
+    color: transparent;
+    font-size: 0;
+    background-image: linear-gradient(135deg, var(--bg-alt), var(--border));
+}
+
+/* Five people read better as 3 + 2 than as 4 + 1 on a corporate page. */
+.team-grid { grid-template-columns: repeat(3, 1fr); }
+
+/* --- Responsive --------------------------------------------------------- */
+@media (max-width: 1024px) {
+    .product-grid,
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .reference-grid { grid-template-columns: 1fr; }
+    .client-logo-grid { grid-template-columns: repeat(3, 1fr); }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-content,
+    .contact-grid,
+    .two-col-grid-2-1 { grid-template-columns: 1fr; gap: 32px; }
+    .py-5,
+    .product-category,
+    .company-profile,
+    .timeline-section,
+    .team-section,
+    .sales-team-section,
+    .references-section,
+    .company-overview-section,
+    .contact-details-section { padding-top: 64px; padding-bottom: 64px; }
+    .group-card { padding: 48px 32px; }
+}
+
+@media (max-width: 768px) {
+    .product-grid,
+    .products-grid { grid-template-columns: 1fr; gap: 20px; }
+    .client-logo-grid { grid-template-columns: repeat(2, 1fr); }
+    .team-grid,
+    .sales-team-grid { grid-template-columns: 1fr; }
+    .section-heading { font-size: 30px; }
+    .category-title { font-size: 24px; }
+    .product-category h2 { font-size: 26px; }
+    .hero-home { min-height: 440px; }
+    .group-card { padding: 40px 24px; }
+    .contact-form-container,
+    .contact-info-container,
+    .contact-info-card,
+    .contact-form { padding: 28px 22px; }
+    .ref-info { padding: 22px; }
+    .ref-image { height: 180px; }
+    .team-photo { height: 260px; }
+    .timeline-content h3 { font-size: 17px; }
+}
