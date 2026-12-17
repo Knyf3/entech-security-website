@@ -577,6 +577,14 @@ a:hover {
     line-height: 1.6;
 }
 
+/* Core-product cards on the homepage are whole-card links to the product
+   category: keep the card chrome, drop the anchor underline and colour bleed. */
+a.feature-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
 /* STATS SECTION */
 .stats-section {
     padding: 64px 0;
