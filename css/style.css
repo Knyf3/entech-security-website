@@ -534,15 +534,14 @@ a:hover {
     border-color: var(--accent-mid);
 }
 
+/* Line-art category icons, drawn in the accent colour by the ui-designer set.
+   Same treatment as the products page: bare glyph on the card, no pale tile —
+   the tile padded the artwork down and made it read as a smudge. */
 .feature-icon {
-    width: 56px;
-    height: 56px;
-    background: linear-gradient(135deg, var(--accent-light), var(--teal-light));
-    border-radius: var(--radius);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 26px;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    display: block;
     margin-bottom: 20px;
 }
 
