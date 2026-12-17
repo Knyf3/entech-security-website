@@ -2627,6 +2627,21 @@ a.feature-card {
 
 .info-block strong { color: var(--text); }
 
+/* Datasheet spec lists (AIC-1200 and siblings): the generic .two-col-grid packs
+   60px between rows, which is far too airy for a 50-row specification table. */
+.spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 60px;
+    margin-bottom: 40px;
+}
+
+.spec-grid .info-block { margin-bottom: 0; }
+
+@media (max-width: 900px) {
+    .spec-grid { grid-template-columns: 1fr; gap: 16px; }
+}
+
 /* --- Pending-asset treatment -------------------------------------------
    The team photos, client logos and reference images are not yet present in
    the repository. Until they land, the slots render as calm neutral blocks
