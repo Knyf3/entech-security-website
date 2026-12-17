@@ -178,7 +178,26 @@ a:hover {
     gap: 32px;
 }
 
+/* Desktop only: the mobile panel is a column and must stay full-width stretch,
+   so centring is scoped to the horizontal row. */
+@media (min-width: 769px) {
+    .nav-links { align-items: center; }
+}
+
+/* Below ~900px the row genuinely cannot hold seven labels on one line, so the
+   nowrap only applies where it fits — otherwise it overflowed the header. */
+@media (min-width: 900px) {
+    .nav-links a { white-space: nowrap; }
+}
+
+/* Every item is inline-flex on a shared line-height so the dropdown trigger
+   ("Products ▾") sits on the same baseline as its plain neighbours. It used to
+   be the only inline-flex item in the row, which made it taller and pushed it
+   ~4px below the rest. */
 .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1.3;
     color: var(--text-muted);
     font-size: 15px;
     font-weight: 500;
