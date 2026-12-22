@@ -8,14 +8,14 @@
     --border: #E2E8F0;
     --border-strong: #CBD5E1;
     --text: #0F172A;
-    --text-muted: #64748B;
+    --text-muted: #5B6879;
     --text-light: #94A3B8;
-    --accent: #1B4F8A;
-    --accent-hover: #163E6E;
-    --accent-light: #EFF6FF;
-    --accent-mid: #DBEAFE;
-    --teal: #0D9488;
-    --teal-light: #CCFBF1;
+    --accent: #09598b;
+    --accent-hover: #07466e;
+    --accent-light: #E9F1F5;
+    --accent-mid: #CFE1E9;
+    --teal: #037170;
+    --teal-light: #DCEFEE;
     --orange: #EA580C;
     --orange-light: #FFF7ED;
     --success: #16A34A;
@@ -30,10 +30,18 @@
     --font-head: 'Plus Jakarta Sans', 'Inter', sans-serif;
     --font-body: 'Inter', sans-serif;
     --transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
-    /* Added 2026-11-14: one section rhythm, and a text-safe teal for light
-       backgrounds (raw --teal is 3.7:1 on white and fails AA). */
+    /* Added 2026-11-14: one section rhythm. --teal-text was the text-safe teal
+       for light backgrounds (the old raw --teal #0D9488 was 3.7:1 on white and
+       failed AA); after Wada #281 --teal itself is #037170 at 5.83:1, so the
+       two tokens now carry the same value. */
     --section-y: 96px;
-    --teal-text: #0F766E;
+    --teal-text: #037170;
+    /* Wada #281 (配色事典, 1933-34): Antwarp Blue · Benzol Green · Pale Lemon Yellow.
+       --warm is the paper band for feature sections; --warm-ink / --warm-muted are
+       the only text inks measured safe on it (7.35:1 / 5.79:1; slate muted is 2.93:1). */
+    --warm: #D5CBA7;
+    --warm-ink: #073B53;
+    --warm-muted: #4B4638;
 }
 
 *, *::before, *::after {
@@ -1552,7 +1560,7 @@ a.feature-card {
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.45);
+    color: rgba(255,255,255,0.55);
     margin-bottom: 20px;
 }
 
@@ -1689,7 +1697,7 @@ a.feature-card {
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.45);
+    color: rgba(255,255,255,0.55);
     margin-bottom: 20px;
 }
 
@@ -2922,4 +2930,95 @@ section[id] {
     .ref-info p {
         overflow-wrap: anywhere;
     }
+}
+
+/* --- Wada #281 palette adaptation (2026-12-22) -----------------------------
+   Tokens live in :root (--accent / --teal / --warm). The rules below keep the
+   paper band legible: slate muted (#64748B) is 2.93:1 on --warm, so text on a
+   warm band uses --warm-muted (5.79:1) or --warm-ink (7.35:1). */
+
+/* Hero: cream accent word + cream primary button, outline secondary */
+.hero-section .accent,
+.hero-section .hero-accent {
+    color: var(--warm);
+}
+
+.hero-section .btn-primary {
+    background-color: var(--warm);
+    color: var(--warm-ink);
+}
+
+.hero-section .btn-primary:hover {
+    background-color: #C9BD93;
+}
+
+.hero-section .btn-secondary {
+    background-color: transparent;
+    color: var(--white);
+    border: 2px solid rgba(255, 255, 255, 0.65);
+}
+
+.hero-section .btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: var(--white);
+}
+
+/* Feature bands: warm paper ground (also over .bg-alt, declared later than
+   .features-section in this file) */
+.features-section,
+.features-section.bg-alt {
+    background-color: var(--warm);
+}
+
+.features-section .section-header p {
+    color: var(--warm-muted);
+}
+
+.features-section .section-tag {
+    background-color: var(--white);
+    border: 1px solid rgba(3, 113, 112, 0.25);
+}
+
+/* Stats band: solid Antwarp Blue so it does not repeat the CTA gradient */
+.stats-section {
+    background: var(--accent);
+}
+
+.stat-item p {
+    color: var(--white);
+}
+
+/* Closing CTA: Benzol Green -> Antwarp Blue */
+.cta-section {
+    background: linear-gradient(135deg, #037170 0%, #09598b 100%);
+}
+
+.cta-section p {
+    color: var(--white);
+}
+
+/* --- UI-designer review adjustments (2026-12-22) -------------------------- */
+
+/* The hero subtitle is 85% white and drifts over the glowing nodes on the right
+   of the hero photograph; a dark halo keeps it above 3:1 wherever it lands. */
+.hero-section .hero-subtitle {
+    text-shadow: 0 1px 14px rgba(0, 18, 51, 0.75), 0 0 2px rgba(0, 18, 51, 0.6);
+}
+
+/* Cards sitting on the warm band: tint the edge and shadow with the band ink
+   (a neutral grey shadow goes muddy on #D5CBA7). */
+.features-section .feature-card {
+    border-color: rgba(7, 59, 83, 0.10);
+    box-shadow: 0 1px 2px rgba(75, 70, 56, 0.08), 0 8px 18px -10px rgba(75, 70, 56, 0.16);
+}
+
+/* Stats numerals in the band colour of the palette, tying hero to stats; 4.60:1
+   on #09598b, which clears the 3:1 large-text bar at 48px/800. Labels stay white. */
+.stat-item h3 {
+    color: var(--warm);
+}
+
+/* Active nav item carried colour alone; give it a non-colour cue. */
+.nav-links a.active:not(.nav-cta) {
+    box-shadow: inset 0 -2px 0 var(--teal);
 }
