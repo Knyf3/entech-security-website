@@ -1,0 +1,59 @@
+/* Wada #167 trial on the EN homepage only (proposed 167a + 167c).
+   en/index.html links this file after ../css/style.css; every other page stays on #281.
+   Palette: Pale King's Blue #a4c3d2 · Ecru #ac9d8d · Vandar Poel's Blue #13345c.
+   167a = pale-blue feature band; 167c = CTA inverted to the same pale blue because the
+   navy CTA gradient merged into the #0F172A footer. */
+
+:root {
+  --accent: #13345c;
+  --accent-hover: #0d2644;
+  --accent-light: #E8EDF4;
+  --accent-mid: #C3D3E0;
+  --teal: #13345c;            /* 167 has no green — the navy carries it */
+  --teal-light: #E8EDF4;
+  --teal-text: #13345c;
+  --warm: #a4c3d2;            /* Pale King's Blue band */
+  --warm-ink: #13345c;
+  --warm-muted: #1b3a55;      /* 6.35:1 on #a4c3d2; slate muted is 3.06:1 */
+}
+
+/* Hero */
+.hero-section .accent,
+.hero-section .hero-accent { color: #a4c3d2; }
+
+.hero-section .btn-primary { background-color: #a4c3d2; color: #13345c; }
+.hero-section .btn-primary:hover { background-color: #8fb5c8; }
+
+/* Feature band */
+.features-section,
+.features-section.bg-alt { background-color: var(--warm); }
+
+.features-section .section-header p { color: var(--warm-muted); }
+
+.features-section .section-tag {
+  background-color: #ffffff;
+  color: #13345c;
+  border: 1px solid rgba(19, 52, 92, 0.22);
+}
+
+.feature-card::before { background: linear-gradient(90deg, #13345c 0%, #ac9d8d 100%); }
+
+.features-section .feature-card {
+  border-color: rgba(19, 52, 92, 0.10);
+  box-shadow: 0 1px 2px rgba(27, 58, 85, 0.08), 0 8px 18px -10px rgba(27, 58, 85, 0.16);
+}
+
+/* Stats band */
+.stats-section { background: #13345c; }
+.stat-item h3 { color: #a4c3d2; }
+
+/* CTA inverted to the pale band (167c) */
+.cta-section { background: #a4c3d2; color: #13345c; }
+.cta-section h2 { color: #13345c; }
+.cta-section p { color: #1b3a55; }
+.cta-section::before,
+.cta-section::after { background: rgba(19, 52, 92, 0.06); }
+.cta-section .btn-primary { background-color: #13345c; color: #ffffff; }
+.cta-section .btn-primary:hover { background-color: #0d2644; }
+.cta-section .btn-outline-light { background: transparent; border: 2px solid #13345c; color: #13345c; }
+.cta-section .btn-outline-light:hover { background: rgba(19, 52, 92, 0.08); border-color: #13345c; color: #13345c; }
