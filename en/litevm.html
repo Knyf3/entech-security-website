@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LITEVM — Web Visitor Management | PT Entech Security Indonesia</title>
+  <meta name="description" content="LITEVM: web visitor management with phone pre-registration, ID and selfie photo checks, access-card pool control and reports in your own Google Sheet." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="alternate" hreflang="id" href="https://knyf3.github.io/entech-security-website/litevm.html" />
+  <link rel="alternate" hreflang="en" href="https://knyf3.github.io/entech-security-website/en/litevm.html" />
+  <link rel="alternate" hreflang="x-default" href="https://knyf3.github.io/entech-security-website/litevm.html" />
+  <noscript><style>.fade-in{opacity:1 !important;transform:none !important}</style></noscript>
+</head>
+<body>
+<header class="site-header" id="site-header">
+  <nav class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-mark"><img src="../img/logos/entech-logo.jpg" alt="PT Entech Security Indonesia" style="width:auto;height: 30px;"></span>
+      <span class="logo-text"><span class="logo-sub">PT ENTECH SECURITY INDONESIA</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-dropdown"><a href="products.html" class="dropdown-toggle active">Products ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="products.html#access-control">Access Control</a></li>
+          <li><a href="products.html#intrusion">Intrusion Systems</a></li>
+          <li><a href="products.html#exit-hardware">Exit Hardware</a></li>
+          <li><a href="products.html#long-range">Long Range RFID</a></li>
+          <li><a href="products.html#accessories">Accessories</a></li>
+        </ul>
+      </li>
+      <li><a href="brands.html">Brands</a></li>
+      <li><a href="solutions.html">Solutions</a></li>
+      <li><a href="references.html">References</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <a href="../litevm.html" class="lang-switch"><img src="../img/flags/id.svg" alt="ID" style="width:20px;height:13px;border-radius:2px;vertical-align:middle;margin-right:4px;">ID</a>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero-section" style="background-image: url('../images/hero-bg.jpg'); background-size: cover; background-position: center;">
+    <div class="container fade-in">
+      <span class="section-badge">PT Entech Security Indonesia · Visitor Management</span>
+      <h1>LITEVM</h1>
+      <p class="hero-subtitle">LITEVM lets visitors pre-register in any phone browser while guards verify ID and selfie photos, issue access cards, and export clean reports from your own Google Sheet.</p>
+      <div class="hero-actions">
+        <a href="../contact.html" class="btn btn-primary">Request a Demo</a>
+        <a href="#how-it-works" class="btn btn-secondary">See How It Works</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container fade-in">
+      <div class="section-header">
+        <span class="section-tag">Product Overview</span>
+        <h2>A Verifiable Gate, and Records You Own</h2>
+      </div>
+      <p class="lead">Gate security breaks down when visitors scribble names on paper, IDs are never checked against faces, and borrowed access cards go missing at shift change. LITEVM fixes those gaps using any browser, with no app to install. Visitors register ahead of arrival, guards check in or deny entry with photo evidence, and every site stores its own records inside its own Google Sheet.</p>
+    </div>
+  </section>
+
+  <section class="features-section bg-alt">
+    <div class="container fade-in">
+      <div class="section-header">
+        <span class="section-tag">Product Advantages</span>
+        <h2>Four LITEVM Advantages</h2>
+        <p>Core capabilities that answer the everyday gate problem.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <img class="feature-icon" src="../images/icon-litevm-no-app.svg" alt="">
+          <h3>No app required</h3>
+          <p>Visitors register in any phone browser using a link or QR code. Guards use a PIN-protected browser console. Both support English and Bahasa Indonesia.</p>
+        </div>
+        <div class="feature-card">
+          <img class="feature-icon" src="../images/icon-litevm-photo-check.svg" alt="">
+          <h3>Photo verification at the gate</h3>
+          <p>Visitors capture an ID photo and a selfie before arrival. Guards compare both photos before checking them in or recording a denial reason.</p>
+        </div>
+        <div class="feature-card">
+          <img class="feature-icon" src="../images/icon-litevm-card-pool.svg" alt="">
+          <h3>Controlled access-card pool</h3>
+          <p>Check-in assigns a card matched to the visitor's destination. Sign-out and hourly end-of-day sweeps release cards back into the site pool.</p>
+        </div>
+        <div class="feature-card">
+          <img class="feature-icon" src="../images/icon-litevm-own-records.svg" alt="">
+          <h3>You own every record</h3>
+          <p>Visitor logs, card pools, destinations, and settings live in your own Google Sheet. Photos stay private behind unique, unguessable links.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works">
+    <div class="container fade-in">
+      <div class="section-header">
+        <span class="section-tag">How It Works</span>
+        <h2>How It Works at the Gate</h2>
+      </div>
+      <div class="two-col-grid">
+        <div>
+          <p class="lead">Visitor side — four steps on a phone</p>
+          <ul class="product-features">
+            <li>Open the site's registration link (typed, tapped, or scanned from a printed QR code) in any phone browser.</li>
+            <li>Enter visit details (full name, ID or passport number, company, destination, visitor type, date, phone, and email) and read the consent notice.</li>
+            <li>Capture a photo of your ID card and take a selfie, then review and submit.</li>
+            <li>Receive a visitor number (V-YYYYMMDD-NNN) and a confirmation email containing your QR entry code.</li>
+          </ul>
+        </div>
+        <div>
+          <img src="../images/litevm-wizard-en.jpg" alt="LITEVM visitor pre-registration form on a phone" style="display:block;width:280px;max-width:100%;height:auto;margin:0 auto;border-radius:14px;">
+        </div>
+      </div>
+      <div class="two-col-grid mt-5">
+        <div>
+          <img src="../images/litevm-success-en.jpg" alt="LITEVM registration confirmation screen with QR code and visitor number" style="display:block;width:280px;max-width:100%;height:auto;margin:0 auto;border-radius:14px;">
+        </div>
+        <div>
+          <p class="lead">Guard side — three steps in the console</p>
+          <ul class="product-features">
+            <li>Open today's list in the PIN-protected guard console and look up the visitor by visitor number or card.</li>
+            <li>Compare the ID photo and selfie side by side, then check the visitor in (allocating a destination-matched card) or deny entry with a recorded reason.</li>
+            <li>Sign the visitor out on departure to return the card (and delete any door credential), or let the hourly end-of-day sweep close remaining visits.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-section bg-alt">
+    <div class="container fade-in">
+      <div class="section-header">
+        <span class="section-tag">Features</span>
+        <h2>Operational Features</h2>
+        <p>The capabilities guards and administrators use every day.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <img class="feature-icon" src="../images/icon-litevm-guard-console.svg" alt="">
+          <h3>Guard console</h3>
+          <p>Per-site PIN-protected console shows today's list, search, both photos, check-in, sign-out, deny with reason, bulk sign-out, and manual or hourly end-of-day sweeps.</p>
+        </div>
+        <div class="feature-card">
+          <img class="feature-icon" src="../images/icon-litevm-reports.svg" alt="">
+          <h3>Date-range reports</h3>
+          <p>Server-side date filters in the site timezone produce sortable tables, row-level photo detail, on-screen summaries, and 13-column CSV exports without photo links.</p>
+        </div>
+        <div class="feature-card">
+          <img class="feature-icon" src="../images/icon-litevm-door-credential.svg" alt="">
+          <h3>Door-reader credential control</h3>
+          <p>Where equipped, check-in writes QR, face, or card credentials to the door reader and sign-out deletes them. Failed door actions alert the guard.</p>
+        </div>
+        <div class="feature-card">
+          <img class="feature-icon" src="../images/icon-litevm-email.svg" alt="">
+          <h3>Per-site confirmation emails</h3>
+          <p>Confirmations send from LITEVM's mailbox using each site's subject and body templates stored in its sheet, always carrying the code-supplied QR entry code.</p>
+        </div>
+      </div>
+      <img src="../images/litevm-guard-en.jpg" alt="LITEVM guard console on a desktop screen" style="display:block;width:100%;max-width:1100px;height:auto;margin:40px auto 0;border-radius:12px;">
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container fade-in">
+      <div class="section-header">
+        <span class="section-tag">Data &amp; Ownership</span>
+        <h2>Your Data, in Your Own Google Sheet</h2>
+      </div>
+      <p class="lead">Every customer's records live inside their own Google Sheet: visitor log, card pool, destinations, and settings. You own the file and control who can access it. Registration displays a consent notice before submission, and ID and selfie photos sit in a private object store accessible only through unique, unguessable links issued by LITEVM. CSV report exports contain 13 columns including the assigned card, and never include photo links. Timestamps are recorded in each site's own timezone, while visitation dates are stored as plain calendar dates with no timezone shift. LITEVM is hosted on Google Cloud in Jakarta (asia-southeast2) with per-site tenant isolation, origin allow-lists, and write throttling. Together, these controls support your obligations under Indonesia's Personal Data Protection Law, UU PDP (Law No. 27/2022).</p>
+      <div class="two-col-grid">
+        <div>
+          <ul class="product-features">
+            <li>A consent notice is shown before submission</li>
+            <li>ID and selfie photos are stored privately and served only through unique links from LITEVM</li>
+            <li>CSV exports carry 13 columns including the card, and never photo links</li>
+            <li>Timestamps are recorded in the site's own timezone; visit dates are plain calendar dates</li>
+            <li>Hosted on Google Cloud Jakarta (asia-southeast2) with per-site isolation, origin allow-lists and write throttling</li>
+          </ul>
+        </div>
+        <div>
+          <img src="../images/litevm-report-en.jpg" alt="LITEVM visitor report with table and summary" style="display:block;width:100%;height:auto;border-radius:12px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-alt">
+    <div class="container fade-in">
+      <div class="section-header">
+        <span class="section-tag">Specifications</span>
+        <h2>Specifications &amp; Capabilities</h2>
+      </div>
+      <p class="lead">A summary of LITEVM's capabilities as shipped today.</p>
+      <div class="spec-grid">
+        <div class="info-block">
+          <h4>Product type</h4>
+          <p>Web-based visitor management (no app install)</p>
+        </div>
+        <div class="info-block">
+          <h4>Languages</h4>
+          <p>English and Bahasa Indonesia (remembered per device)</p>
+        </div>
+        <div class="info-block">
+          <h4>Visitor pre-registration</h4>
+          <p>Link or QR code; 8 details fields, ID photo, selfie, consent notice</p>
+        </div>
+        <div class="info-block">
+          <h4>Visitor confirmation</h4>
+          <p>Visitor number (V-YYYYMMDD-NNN) and email with QR code</p>
+        </div>
+        <div class="info-block">
+          <h4>Email templates</h4>
+          <p>Per-site subject and body in Google Sheet; QR code code-supplied</p>
+        </div>
+        <div class="info-block">
+          <h4>Guard console</h4>
+          <p>PIN-protected per site; served by the same service; refreshes when the tab regains focus</p>
+        </div>
+        <div class="info-block">
+          <h4>Gate actions</h4>
+          <p>Search (number or card), dual-photo review, check-in, sign-out, deny with reason, bulk sign-out</p>
+        </div>
+        <div class="info-block">
+          <h4>End-of-day handling</h4>
+          <p>Manual close plus automated hourly close in the site timezone</p>
+        </div>
+        <div class="info-block">
+          <h4>Access card control</h4>
+          <p>Card pool matched to visitor destination; released on sign-out</p>
+        </div>
+        <div class="info-block">
+          <h4>Door credential (optional)</h4>
+          <p>QR, face, or card written on check-in and deleted on sign-out; switchable off per site</p>
+        </div>
+        <div class="info-block">
+          <h4>Optional visitor card</h4>
+          <p>Card number typed at check-in as credential; not stored in visitor record</p>
+        </div>
+        <div class="info-block">
+          <h4>Reports &amp; export</h4>
+          <p>Server-side date-range filter (site timezone), sortable table, CSV export (13 columns, no photo links)</p>
+        </div>
+        <div class="info-block">
+          <h4>Photo storage</h4>
+          <p>Private object store; unique, unguessable links only</p>
+        </div>
+        <div class="info-block">
+          <h4>Record ownership</h4>
+          <p>Customer's own Google Sheet (visitor log, card pool, destinations, settings)</p>
+        </div>
+        <div class="info-block">
+          <h4>Timestamps &amp; dates</h4>
+          <p>Site-local timezone for timestamps; plain calendar date for visit date</p>
+        </div>
+        <div class="info-block">
+          <h4>Hosting &amp; isolation</h4>
+          <p>Google Cloud Jakarta (asia&#8209;southeast2); per-site link (?tenant=&lt;site&gt;), PIN, origin allow-list, write throttle</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section bg-navy">
+    <div class="container fade-in text-center">
+      <h2>Ready to Replace the Paper Logbook?</h2>
+      <p>Book a demo with our team and walk through the visitor registration flow, the guard console and the reports.</p>
+      <div class="cta-actions">
+        <a href="../contact.html" class="btn btn-primary">Request a Demo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:12px;display:inline-flex;">
+          <span class="logo-mark"><img src="../img/logos/entech-logo.jpg" alt="PT Entech Security Indonesia" style="width:auto;height:30px;"></span>
+          <span class="logo-text"><span class="logo-sub">PT ENTECH SECURITY INDONESIA</span></span>
+        </a>
+        <p>Authorized enterprise security systems distributor for Indonesia. Part of Entech Pacific Group.</p>
+        <a href="https://www.entechpacific.com" target="_blank" rel="noopener" class="footer-link">Entech Pacific Pte. Ltd. →</a>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <ul>
+          <li><a href="products.html#access-control">Access Control</a></li>
+          <li><a href="products.html#intrusion">Intrusion Systems</a></li>
+          <li><a href="products.html#exit-hardware">Exit Hardware</a></li>
+          <li><a href="products.html#long-range">Long Range RFID</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Brands</h4>
+        <ul>
+          <li><a href="brands.html#acre">ACRE Security</a></li>
+          <li><a href="brands.html#siemens">Siemens SiPass</a></li>
+          <li><a href="brands.html#detex">DETEX</a></li>
+          <li><a href="brands.html#nedap">Nedap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="solutions.html">Solutions</a></li>
+          <li><a href="references.html">References</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 PT Entech Security Indonesia. All rights reserved.</p>
+      <p>Part of <a href="https://www.entechpacific.com" target="_blank" rel="noopener">Entech Pacific Group</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>
